@@ -1,0 +1,46 @@
+<section class="detail-card" *ngIf="application; else emptyState">
+    <p class="eyebrow">Selected Application</p>
+
+    <h2>{{ application.title }}</h2>
+
+    <dl>
+        <div>
+            <dt>Application Number</dt>
+            <dd>{{ application.applicationNumber }}</dd>
+        </div>
+
+        <div>
+            <dt>Applicant</dt>
+            <dd>{{ application.applicantName }}</dd>
+        </div>
+
+        <div>
+            <dt>Status</dt>
+            <dd>
+                <span class="status-pill">{{ application.status }}</span>
+            </dd>
+        </div>
+
+        <div>
+            <dt>Filing Date</dt>
+            <dd>{{ application.filingDate }}</dd>
+        </div>
+
+        <div>
+            <dt>Assigned Unit</dt>
+            <dd>{{ application.assignedUnit }}</dd>
+        </div>
+
+        <div>
+            <dt>Last Updated</dt>
+            <dd>{{ application.lastUpdated | date: 'medium' }}</dd>
+        </div>
+    </dl>
+</section>
+
+<ng-template #emptyState>
+    <section class="detail-card muted">
+        <h2>No application selected</h2>
+        <p>Select a row from the table to view details.</p>
+    </section>
+</ng-template>

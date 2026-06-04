@@ -1,0 +1,52 @@
+.detail-card {
+    background: #ffffff;
+    border: 1px solid #dde5f0;
+    border-radius: 14px;
+    padding: 1.25rem;
+    box-shadow: 0 10px 25px rgba(23, 32, 51, 0.06);
+}
+
+.detail-card.muted {
+    color: #667085;
+}
+
+.eyebrow {
+    margin: 0 0 0.5rem;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #4267b2;
+    font-weight: 700;
+}
+
+h2 {
+    margin: 0 0 1rem;
+    font-size: 1.25rem;
+}
+
+dl {
+    display: grid;
+    gap: 0.85rem;
+    margin: 0;
+}
+
+dt {
+    font-size: 0.75rem;
+    color: #667085;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+dd {
+    margin: 0.25rem 0 0;
+    font-weight: 700;
+}
+
+.status-pill {
+    display: inline-block;
+    padding: 0.35rem 0.6rem;
+    border-radius: 999px;
+    background: #eef4ff;
+    color: #244a9b;
+    font-size: 0.8rem;
+}

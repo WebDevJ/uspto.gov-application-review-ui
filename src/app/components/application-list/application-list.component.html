@@ -1,0 +1,124 @@
+<section class="dashboard">
+    <section class="panel">
+        <div class="panel-header">
+            <div>
+                <p class="eyebrow">Review Queue</p>
+                <h2>Application Records</h2>
+            </div>
+
+            <div class="filter-group">
+                <label for="statusFilter">Filter by status</label>
+                <select id="statusFilter" [(ngModel)]="selectedStatus" (change)="loadApplications()">
+                    <option value="">All Statuses</option>
+                    <option *ngFor="let status of statuses" [value]="status">
+                        {{ status }}
+                    </option>
+                </select>
+            </div>
+        </div>
+
+        <div class="alert error" *ngIf="errorMessage">
+            {{ errorMessage }}
+        </div>
+
+        <div class="alert success" *ngIf="successMessage">
+            {{ successMessage }}
+        </div>
+
+        <div class="loading" *ngIf="loading">
+            Loading application records...
+        </div>
+
+        <div class="table-wrapper" *ngIf="!loading">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Application #</th>
+                        <th>Title</th>
+                        <th>Applicant</th>
+                        <th>Status</th>
+                        <th>Filing Date</th>
+                        <th>Assigned Unit</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr *ngFor="let application of applications" (click)="selectApplication(application)"
+                        [class.selected]="selectedApplication?.applicationNumber === application.applicationNumber">
+                        <td>{{ application.applicationNumber }}</td>
+                        <td>{{ application.title }}</td>
+                        <td>{{ application.applicantName }}</td>
+                        <td>
+                            <span class="status-pill">{{ application.status }}</span>
+                        </td>
+                        <td>{{ application.filingDate }}</td>
+                        <td>{{ application.assignedUnit }}</td>
+                    </tr>
+
+                    <tr *ngIf="applications.length === 0">
+                        <td colspan="6" class="empty">
+                            No application records found.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <app-application-detail [application]="selectedApplication"></app-application-detail>
+
+    <section class="panel create-panel">
+        <div class="panel-header">
+            <div>
+                <p class="eyebrow">Create Record</p>
+                <h2>Add Application</h2>
+            </div>
+        </div>
+
+        <form (ngSubmit)="createApplication()" #applicationForm="ngForm">
+            <div class="form-grid">
+                <label>
+                    Application Number
+                    <input name="applicationNumber" [(ngModel)]="newApplication.applicationNumber" required
+                        placeholder="US-2026-0005" />
+                </label>
+
+                <label>
+                    Title
+                    <input name="title" [(ngModel)]="newApplication.title" required
+                        placeholder="Examiner Workflow Tool" />
+                </label>
+
+                <label>
+                    Applicant Name
+                    <input name="applicantName" [(ngModel)]="newApplication.applicantName" required
+                        placeholder="Mastermind Algorithms Inc." />
+                </label>
+
+                <label>
+                    Status
+                    <select name="status" [(ngModel)]="newApplication.status" required>
+                        <option *ngFor="let status of statuses" [value]="status">
+                            {{ status }}
+                        </option>
+                    </select>
+                </label>
+
+                <label>
+                    Filing Date
+                    <input type="date" name="filingDate" [(ngModel)]="newApplication.filingDate" required />
+                </label>
+
+                <label>
+                    Assigned Unit
+                    <input name="assignedUnit" [(ngModel)]="newApplication.assignedUnit"
+                        placeholder="Tech Center 2100" />
+                </label>
+            </div>
+
+            <button type="submit" [disabled]="applicationForm.invalid || loading">
+                Create Application
+            </button>
+        </form>
+    </section>
+</section>
